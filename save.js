@@ -1,6 +1,6 @@
 // Сохранение: копия на устройстве + личная запись в аккаунте Claude (видна только самому игроку).
 // Побеждает сохранение, где заработано больше, поэтому новое устройство не затрёт старый прогресс.
-const SKEYS=['salonSer','salonCoins','salonLamp','salonHall','salonSeen','salonHero','salonOwn','salonSkill','salonGiftD','salonGiftN','salonT'],LKEYS=['salonBoss','salonMute','salonVol','salonMus'];
+const SKEYS=['salonSer','salonCoins','salonLamp','salonHall','salonSeen','salonHero','salonOwn','salonSkill','salonGiftD','salonGiftN','salonT'],LKEYS=['salonBoss','salonDry','salonMute','salonVol','salonMus'];
 const TGX=typeof TGA!='undefined'&&TGA?TGA:null,PX=TGX&&TGUID?'tg'+TGUID+'_':'';
 const mem={};let disk=true;
 try{for(const k of[...SKEYS,...LKEYS]){const v=localStorage.getItem(PX+k);if(v!=null)mem[k]=v}localStorage.setItem('salonOk','1');if(!mem.salonT&&SKEYS.some(k=>mem[k]!=null)){mem.salonT='1';localStorage.setItem(PX+'salonT','1')}}catch(e){disk=false}
