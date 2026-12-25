@@ -89,3 +89,12 @@ function onMile(id){if(id=='me')return openHero();if(id=='ser'){const n=serie();
 function onHouse(k){if(k==P.hall)room1();else salPan(k)}
 function room1(){$('#mapw').hidden=true;$('#menu').hidden=false}
 function map1(){$('#menu').hidden=true;$('#mapw').hidden=false;mapUI()}
+
+// ---------- заставка ----------
+const logoArt=()=>{const t=(a,x='')=>`<text x="205" y="132" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="112" letter-spacing="-1" stroke-linejoin="round" ${a}>LUXIO</text>${x}`;
+return `<svg viewBox="0 0 410 196" class="tlogo" role="img" aria-label="Салон LUXIO"><defs>${lg('tlw','#ffffff','#ffc3da')}${lg3('tlg','#fff0a8','#ffc02e','#e08a12')}${lg3('tlr','#ff5b93','#e0286a','#a81048')}</defs>
+<g transform="translate(0 7)">${t('fill="#4a0524" stroke="#4a0524" stroke-width="30"')}</g>${t('fill="url(#tlg)" stroke="url(#tlg)" stroke-width="27"')}${t('fill="#a81048" stroke="#a81048" stroke-width="16"')}${t('fill="url(#tlw)"')}
+<path d="M30 74q60 -13 120 -15M250 60q60 3 112 14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/>
+<g transform="rotate(-3 205 32)"><path d="M92 20L68 14L78 34L66 52L100 50ZM318 20L342 14L332 34L344 52L310 50Z" fill="#8a0d36" stroke="#4a0524" stroke-width="3" stroke-linejoin="round"/><rect x="88" y="6" width="234" height="48" rx="15" fill="url(#tlr)" stroke="#ffd257" stroke-width="4"/><text x="205" y="42" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="900" font-size="34" letter-spacing="5" fill="#fff" stroke="#7a0a34" stroke-width="5" paint-order="stroke" stroke-linejoin="round">САЛОН</text></g>
+${[[34,60,13],[380,72,16],[352,156,10],[56,158,9]].map(([x,y,s])=>`<path d="M${x} ${y-s}q${s*.16} ${s*.84} ${s} ${s}q${-s*.84} ${s*.16} ${-s} ${s}q${-s*.16} ${-s*.84} ${-s} ${-s}q${s*.84} ${-s*.16} ${s} ${-s}z" fill="#fff"/>`).join('')}</svg>`};
+const titleArt=()=>`<div class="tsky"></div><div class="tray"></div><div class="cloud" style="top:24%"></div><div class="cloud b" style="top:38%"></div><svg class="tpal" viewBox="-230 -330 460 380"><ellipse cx="0" cy="24" rx="290" ry="40" fill="#8fdc7a"/>${HOUSE[4]()}</svg>${logoArt()}<div class="tppl"><div class="l">${person(0,'happy')}</div><div class="r">${person(5,'happy')}</div><div class="c">${person(1,'joy')}</div></div><div class="tbar"></div><div class="tbot">${['#e8568c','#8f1238','#f0a030','#7a62d8'].map(c=>`<i>${bottle(c)}</i>`).join('')}</div>`;
