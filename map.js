@@ -79,13 +79,13 @@ function mapUI(){if(!$('#mapl')||$('#mapw').hidden)return;const h=P.hall,nx=SAL[
 for(const e of[$('#rdone'),p])e.style.strokeDasharray=at0.toFixed(1)+' 99999';
 const n=serie();$('#mapl').innerHTML=SAL.map((s,i)=>{const k=i+1,[x,y]=BASE[i];return `<button class="plate ${k<h?'was':k==h?'cur':k==h+1?'nxt':'far'}" data-hs="${k}" style="left:${x}px;top:${y+15}px"><b>${s.n}</b>${k<h?'<em>Пройден</em>':k==h?'<em>Ваш салон</em>':k==h+1?`<span class="mpb"><i style="width:${f*100}%"></i><u>${f>=1?'Можно открыть!':P.coins+' / '+s.cost}</u></span>`:`<em>${lockI}${s.cost}</em>`}</button>`}).join('')
 +mile(332,1838,'ser',chestI,n+' из 7',n>=7)+mile(116,1492,'l5',lamp('idle',2),'LUMINOUS PRO',P.lamp>=5)+mile(334,1112,'py',hero({...HERO0,wear:'python'},'happy','40 130 184 184'),'Луи Питон',OWN.includes('python'))+mile(114,748,'l10',lamp('idle',3),'PRO MAX',P.lamp>=10)
-+`<div class="pin" style="left:${pt.x.toFixed(1)}px;top:${pt.y.toFixed(1)}px"><div><span>${hero(H,'happy','62 0 136 136')}</span></div></div>`;
++`<div class="pin" style="left:${pt.x.toFixed(1)}px;top:${pt.y.toFixed(1)}px"><button data-ml="me" aria-label="Профиль мастера"><span>${hero(H,'happy','62 0 136 136')}</span></button></div>`;$('#mav').innerHTML=`<i>${hero(H,'happy','62 0 136 136')}</i><b>Профиль</b>`;
 $('#mbg').classList.toggle('new',canUp());$('#mapw').classList.toggle('rdy',f>=1)}
 const mapY=k=>Math.max(0,Math.min(MAPH-(800+DH+SB),BASE[k-1][1]-(k==5?330:470)-DH*.6));
 function mapTo(k,ms=0,from){cancelAnimationFrame(mscr);const e=$('#mapsc'),y1=mapY(k);if(from!=null)e.scrollTop=from;if(!ms||matchMedia('(prefers-reduced-motion:reduce)').matches){e.scrollTop=y1;return}const y0=e.scrollTop,t0=performance.now();(function f(t){const q=Math.max(0,Math.min(1,(t-t0)/ms)),z=q<.5?4*q*q*q:1-(-2*q+2)**3/2;e.scrollTop=y0+(y1-y0)*z;if(q<1)mscr=requestAnimationFrame(f)})(t0)}
 let toT=0;function toast(t){const e=$('#mto');e.textContent=t;e.classList.add('on');clearTimeout(toT);toT=setTimeout(()=>e.classList.remove('on'),2600)}
 function burger(v){const e=$('#mdrop'),o=v==null?e.hidden:v;e.hidden=!o;$('#mbg').setAttribute('aria-expanded',o)}
-function onMile(id){if(id=='ser'){const n=serie();toast(PUB?'За 7 идеальных смен подряд - '+BONUS7+' монет. Сейчас '+n:n>=7?'7 идеальных смен подряд. Приз ваш!':'7 идеальных смен подряд - приз. Сейчас '+n)}else if(id=='py'){openHero();tab=2;heroPan()}else shop()}
+function onMile(id){if(id=='me')return openHero();if(id=='ser'){const n=serie();toast(PUB?'За 7 идеальных смен подряд - '+BONUS7+' монет. Сейчас '+n:n>=7?'7 идеальных смен подряд. Приз ваш!':'7 идеальных смен подряд - приз. Сейчас '+n)}else if(id=='py'){openHero();tab=2;heroPan()}else shop()}
 function onHouse(k){if(k==P.hall)room1();else salPan(k)}
 function room1(){$('#mapw').hidden=true;$('#menu').hidden=false}
 function map1(){$('#menu').hidden=true;$('#mapw').hidden=false;mapUI()}
